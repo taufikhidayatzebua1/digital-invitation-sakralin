@@ -1,3 +1,4 @@
+import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import TemplateGallery from "@/components/TemplateGallery";
 import Features from "@/components/Features";
@@ -14,15 +15,32 @@ import Footer from "@/components/Footer";
 const Index = () => {
   return (
     <main className="min-h-screen">
-      <Hero />
+      <Navbar />
+      <section id="hero">
+        <Hero />
+      </section>
       <Stats />
-      <TemplateGallery />
-      <Features />
-      <HowItWorks />
-      <Portfolio />
-      <Testimonials />
-      <Pricing />
-      <FAQ />
+      <section id="template-gallery">
+        <TemplateGallery />
+      </section>
+      <section id="features">
+        <Features />
+      </section>
+      <section id="how-it-works">
+        <HowItWorks />
+      </section>
+      <section id="portfolio">
+        <Portfolio />
+      </section>
+      <section id="testimonials">
+        <Testimonials />
+      </section>
+      <section id="pricing">
+        <Pricing />
+      </section>
+      <section id="faq">
+        <FAQ />
+      </section>
       <WhatsAppContact />
       <FinalCTA />
       <Footer />
