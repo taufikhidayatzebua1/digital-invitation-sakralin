@@ -1,0 +1,15 @@
+/* TEAM */
+Website: Sakralin
+Location: Indonesia
+
+/* THANKS */
+Terima kasih kepada semua pengguna setia Sakralin
+
+/* SITE */
+Last update: 2025/11/05
+Language: Bahasa Indonesia / English
+Doctype: HTML5
+IDE: Visual Studio Code
+Standards: HTML5, CSS3, JavaScript ES6+
+Components: React, TypeScript, Vite
+Software: Vite, React, TailwindCSS, Shadcn UI

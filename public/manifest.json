@@ -1,0 +1,47 @@
+{
+  "name": "Sakralin - Undangan Pernikahan Digital Premium",
+  "short_name": "Sakralin",
+  "description": "Platform undangan pernikahan digital premium dengan template elegan dan fitur lengkap",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#16213e",
+  "theme_color": "#16213e",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["lifestyle", "business", "entertainment"],
+  "lang": "id",
+  "dir": "ltr",
+  "shortcuts": [
+    {
+      "name": "Lihat Template",
+      "short_name": "Template",
+      "description": "Lihat koleksi template undangan",
+      "url": "/#templates",
+      "icons": [
+        {
+          "src": "/favicon.svg",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Harga",
+      "short_name": "Harga",
+      "description": "Lihat paket harga",
+      "url": "/#pricing",
+      "icons": [
+        {
+          "src": "/favicon.svg",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

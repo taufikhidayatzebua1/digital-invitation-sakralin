@@ -1,3 +1,14 @@
+# Robots.txt for Sakralin - Wedding Invitation Platform
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /*.json$
+
+# Sitemap location
+Sitemap: https://sakralin.com/sitemap.xml
+
+# Specific bot rules
 User-agent: Googlebot
 Allow: /
 
@@ -10,5 +21,5 @@ Allow: /
 User-agent: facebookexternalhit
 Allow: /
 
-User-agent: *
-Allow: /
+# Crawl delay (if needed)
+Crawl-delay: 1
