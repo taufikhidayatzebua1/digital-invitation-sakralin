@@ -2,7 +2,8 @@ import Hero from "@/components/Hero";
 import TemplateGallery from "@/components/TemplateGallery";
 import Features from "@/components/Features";
 import HowItWorks from "@/components/HowItWorks";
-import Pricing from "@/components/Pricing";
+import Testimonials from "@/components/Testimonials";
+import WhatsAppContact from "@/components/WhatsAppContact";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 
@@ -13,7 +14,8 @@ const Index = () => {
       <TemplateGallery />
       <Features />
       <HowItWorks />
-      <Pricing />
+      <Testimonials />
+      <WhatsAppContact />
       <FinalCTA />
       <Footer />
     </main>
