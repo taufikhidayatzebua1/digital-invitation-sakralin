@@ -1,15 +1,25 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles } from "lucide-react";
 
 const Hero = () => {
   const [scrollY, setScrollY] = useState(0);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const handleContactClick = () => {
+    const phoneNumber = "6281234567890"; // Ganti dengan nomor WhatsApp Anda
+    const message = encodeURIComponent(
+      "Halo, saya tertarik dengan layanan pembuatan website undangan pernikahan!"
+    );
+    window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
+  };
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-accent via-white to-muted">
@@ -64,11 +74,20 @@ const Hero = () => {
         </p>
         
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center animate-fade-up px-4" style={{ animationDelay: '0.4s' }}>
-          <Button size="lg" className="text-base sm:text-lg px-6 sm:px-8 py-6 sm:py-7 bg-gradient-to-r from-secondary to-orange-400 text-white hover:shadow-xl transition-all duration-300 border-none font-semibold w-full sm:w-auto">
+          <Button 
+            size="lg" 
+            onClick={() => navigate("/template")}
+            className="text-base sm:text-lg px-6 sm:px-8 py-6 sm:py-7 bg-gradient-to-r from-secondary to-orange-400 text-white hover:shadow-xl transition-all duration-300 border-none font-semibold w-full sm:w-auto"
+          >
             Lihat Template
             <ArrowRight className="ml-2 w-4 h-4 sm:w-5 sm:h-5" />
           </Button>
-          <Button variant="outline" size="lg" className="text-base sm:text-lg px-6 sm:px-8 py-6 sm:py-7 border-2 border-primary text-primary hover:bg-primary hover:text-white transition-all duration-300 font-semibold w-full sm:w-auto">
+          <Button 
+            variant="outline" 
+            size="lg"
+            onClick={handleContactClick}
+            className="text-base sm:text-lg px-6 sm:px-8 py-6 sm:py-7 border-2 border-primary text-primary hover:bg-primary hover:text-white transition-all duration-300 font-semibold w-full sm:w-auto"
+          >
             Mulai Sekarang
           </Button>
         </div>

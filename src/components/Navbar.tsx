@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Phone } from "lucide-react";
 import {
@@ -12,6 +13,9 @@ import {
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const isHomePage = location.pathname === "/";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,29 +27,53 @@ const Navbar = () => {
   }, []);
 
   const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 80; // Navbar height
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - offset;
+    // If not on home page, navigate to home first
+    if (!isHomePage) {
+      navigate("/");
+      setTimeout(() => {
+        const element = document.getElementById(id);
+        if (element) {
+          const offset = 80;
+          const elementPosition = element.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - offset;
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: "smooth",
+          });
+        }
+      }, 100);
+    } else {
+      const element = document.getElementById(id);
+      if (element) {
+        const offset = 80;
+        const elementPosition = element.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - offset;
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: "smooth",
+        });
+      }
+    }
+    setIsOpen(false);
+  };
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
-      setIsOpen(false);
+  const handleLogoClick = () => {
+    if (isHomePage) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      navigate("/");
     }
   };
 
   const navItems = [
-    { label: "Beranda", id: "hero" },
-    { label: "Template", id: "template-gallery" },
-    { label: "Fitur", id: "features" },
-    { label: "Cara Kerja", id: "how-it-works" },
-    { label: "Portfolio", id: "portfolio" },
-    { label: "Testimoni", id: "testimonials" },
-    { label: "Harga", id: "pricing" },
-    { label: "FAQ", id: "faq" },
+    { label: "Beranda", id: "hero", action: "scroll" },
+    { label: "Template", id: "template", action: "navigate" },
+    { label: "Fitur", id: "features", action: "scroll" },
+    { label: "Cara Kerja", id: "how-it-works", action: "scroll" },
+    { label: "Portfolio", id: "portfolio", action: "scroll" },
+    { label: "Testimoni", id: "testimonials", action: "scroll" },
+    { label: "Harga", id: "pricing", action: "scroll" },
+    { label: "FAQ", id: "faq", action: "scroll" },
   ];
 
   const handleContactClick = () => {
@@ -69,7 +97,7 @@ const Navbar = () => {
           {/* Logo */}
           <div className="flex-shrink-0">
             <button
-              onClick={() => scrollToSection("hero")}
+              onClick={handleLogoClick}
               className="text-2xl font-playfair font-bold text-gradient-rose hover:scale-105 transition-transform"
             >
               Sakralin
@@ -81,7 +109,14 @@ const Navbar = () => {
             {navItems.map((item) => (
               <button
                 key={item.id}
-                onClick={() => scrollToSection(item.id)}
+                onClick={() => {
+                  if (item.action === "navigate") {
+                    navigate("/template");
+                    setIsOpen(false);
+                  } else {
+                    scrollToSection(item.id);
+                  }
+                }}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                   isScrolled
                     ? "text-primary hover:text-secondary hover:bg-accent"
@@ -130,7 +165,14 @@ const Navbar = () => {
                   {navItems.map((item) => (
                     <button
                       key={item.id}
-                      onClick={() => scrollToSection(item.id)}
+                      onClick={() => {
+                        if (item.action === "navigate") {
+                          navigate("/template");
+                          setIsOpen(false);
+                        } else {
+                          scrollToSection(item.id);
+                        }
+                      }}
                       className="text-left px-4 py-3 rounded-lg text-primary hover:text-secondary hover:bg-accent font-medium transition-colors"
                     >
                       {item.label}
