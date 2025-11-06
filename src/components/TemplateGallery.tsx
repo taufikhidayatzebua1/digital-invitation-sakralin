@@ -10,60 +10,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-
-const templates = [
-  {
-    id: 1,
-    name: "Elegant Rose",
-    category: "Modern",
-    image: "https://images.unsplash.com/photo-1519741497674-611481863552?w=800&auto=format&fit=crop",
-    price: "Premium",
-    views: "2.5k",
-    likes: 245,
-    featured: true,
-    description: "Desain elegan dengan nuansa rose gold yang mewah",
-    tags: ["Elegan", "Minimalis", "Modern"]
-  },
-  {
-    id: 2,
-    name: "Royal Gold",
-    category: "Luxury",
-    image: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&auto=format&fit=crop",
-    price: "Premium",
-    views: "3.2k",
-    likes: 312,
-    featured: true,
-    description: "Kemewahan royal dengan sentuhan gold glamor",
-    tags: ["Mewah", "Royal", "Gold"]
-  },
-  {
-    id: 3,
-    name: "Garden Dream",
-    category: "Nature",
-    image: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800&auto=format&fit=crop",
-    price: "Starter",
-    views: "1.8k",
-    likes: 189,
-    featured: false,
-    description: "Tema garden dengan nuansa natural yang segar",
-    tags: ["Natural", "Garden", "Fresh"]
-  },
-  {
-    id: 4,
-    name: "Classic White",
-    category: "Classic",
-    image: "https://images.unsplash.com/photo-1606800052052-a08af7148866?w=800&auto=format&fit=crop",
-    price: "Starter",
-    views: "2.1k",
-    likes: 198,
-    featured: false,
-    description: "Kesederhanaan klasik yang timeless",
-    tags: ["Klasik", "Simple", "Timeless"]
-  },
-];
+import { templates } from "@/data/templates";
 
 const TemplateGallery = () => {
   const navigate = useNavigate();
+  
+  // Show only first 4 templates
+  const featuredTemplates = templates.slice(0, 4);
 
   return (
     <section id="template-gallery" className="py-24 px-4 sm:px-6">
@@ -78,12 +31,12 @@ const TemplateGallery = () => {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-          {templates.map((template) => (
+          {featuredTemplates.map((template) => (
             <Card 
               key={template.id} 
               className="group overflow-hidden hover:shadow-gold transition-all duration-300 border-secondary/10 bg-white/90 backdrop-blur-sm flex flex-col h-full"
             >
-              <CardHeader className="p-0 relative overflow-hidden">
+              <CardHeader className="p-0 space-y-0 relative overflow-hidden">
                 {template.featured && (
                   <Badge className="absolute top-2 md:top-3 right-2 md:right-3 z-10 bg-gradient-to-r from-secondary to-orange-400 text-white border-none text-xs">
                     <Sparkles className="w-3 h-3 mr-1" />

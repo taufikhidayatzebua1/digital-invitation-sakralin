@@ -20,173 +20,12 @@ import {
 import { Search, Eye, Heart, Sparkles } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-
-// Template Data
-const templates = [
-  {
-    id: 1,
-    name: "Elegant Rose",
-    category: "Modern",
-    image: "https://images.unsplash.com/photo-1519741497674-611481863552?w=800&auto=format&fit=crop",
-    preview: "https://images.unsplash.com/photo-1519741497674-611481863552",
-    price: "Premium",
-    views: "2.5k",
-    likes: 245,
-    featured: true,
-    description: "Desain elegan dengan nuansa rose gold yang mewah",
-    tags: ["Elegan", "Minimalis", "Modern"]
-  },
-  {
-    id: 2,
-    name: "Royal Gold",
-    category: "Luxury",
-    image: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&auto=format&fit=crop",
-    preview: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc",
-    price: "Premium",
-    views: "3.2k",
-    likes: 312,
-    featured: true,
-    description: "Kemewahan royal dengan sentuhan gold glamor",
-    tags: ["Mewah", "Royal", "Gold"]
-  },
-  {
-    id: 3,
-    name: "Garden Dream",
-    category: "Nature",
-    image: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800&auto=format&fit=crop",
-    preview: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3",
-    price: "Starter",
-    views: "1.8k",
-    likes: 189,
-    featured: false,
-    description: "Tema garden dengan nuansa natural yang segar",
-    tags: ["Natural", "Garden", "Fresh"]
-  },
-  {
-    id: 4,
-    name: "Classic White",
-    category: "Classic",
-    image: "https://images.unsplash.com/photo-1606800052052-a08af7148866?w=800&auto=format&fit=crop",
-    preview: "https://images.unsplash.com/photo-1606800052052-a08af7148866",
-    price: "Starter",
-    views: "2.1k",
-    likes: 198,
-    featured: false,
-    description: "Kesederhanaan klasik yang timeless",
-    tags: ["Klasik", "Simple", "Timeless"]
-  },
-  {
-    id: 5,
-    name: "Bohemian Love",
-    category: "Artistic",
-    image: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800&auto=format&fit=crop",
-    preview: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486",
-    price: "Premium",
-    views: "2.9k",
-    likes: 267,
-    featured: true,
-    description: "Artistic bohemian dengan sentuhan romantis",
-    tags: ["Bohemian", "Artistic", "Romantic"]
-  },
-  {
-    id: 6,
-    name: "Minimalist Chic",
-    category: "Modern",
-    image: "https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=800&auto=format&fit=crop",
-    preview: "https://images.unsplash.com/photo-1591604466107-ec97de577aff",
-    price: "Starter",
-    views: "1.6k",
-    likes: 154,
-    featured: false,
-    description: "Minimalis modern yang chic dan stylish",
-    tags: ["Minimalis", "Chic", "Modern"]
-  },
-  {
-    id: 7,
-    name: "Rustic Elegance",
-    category: "Rustic",
-    image: "https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=800&auto=format&fit=crop",
-    preview: "https://images.unsplash.com/photo-1478146896981-b80fe463b330",
-    price: "Premium",
-    views: "2.7k",
-    likes: 289,
-    featured: true,
-    description: "Perpaduan rustic dan elegance yang sempurna",
-    tags: ["Rustic", "Elegant", "Warm"]
-  },
-  {
-    id: 8,
-    name: "Beach Wedding",
-    category: "Nature",
-    image: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800&auto=format&fit=crop",
-    preview: "https://images.unsplash.com/photo-1519225421980-715cb0215aed",
-    price: "Starter",
-    views: "1.4k",
-    likes: 142,
-    featured: false,
-    description: "Tema pantai dengan nuansa tropis yang refreshing",
-    tags: ["Beach", "Tropical", "Fresh"]
-  },
-  {
-    id: 9,
-    name: "Vintage Romance",
-    category: "Classic",
-    image: "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=800&auto=format&fit=crop",
-    preview: "https://images.unsplash.com/photo-1523438885200-e635ba2c371e",
-    price: "Premium",
-    views: "3.1k",
-    likes: 298,
-    featured: true,
-    description: "Vintage charm dengan sentuhan romantis",
-    tags: ["Vintage", "Romance", "Classic"]
-  },
-  {
-    id: 10,
-    name: "Floral Garden",
-    category: "Nature",
-    image: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=800&auto=format&fit=crop",
-    preview: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6",
-    price: "Starter",
-    views: "1.9k",
-    likes: 176,
-    featured: false,
-    description: "Taman bunga yang colorful dan ceria",
-    tags: ["Floral", "Colorful", "Garden"]
-  },
-  {
-    id: 11,
-    name: "Modern Luxury",
-    category: "Luxury",
-    image: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=800&auto=format&fit=crop",
-    preview: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3",
-    price: "Premium",
-    views: "3.5k",
-    likes: 342,
-    featured: true,
-    description: "Luxury modern dengan detail yang memukau",
-    tags: ["Luxury", "Modern", "Sophisticated"]
-  },
-  {
-    id: 12,
-    name: "Sunset Romance",
-    category: "Romantic",
-    image: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=800&auto=format&fit=crop",
-    preview: "https://images.unsplash.com/photo-1520854221256-17451cc331bf",
-    price: "Starter",
-    views: "2.2k",
-    likes: 215,
-    featured: false,
-    description: "Romantisme sunset yang memesona",
-    tags: ["Sunset", "Romantic", "Dreamy"]
-  }
-];
-
-const categories = ["Semua", "Modern", "Luxury", "Nature", "Classic", "Artistic", "Rustic", "Romantic"];
+import { templates, categories } from "@/data/templates";
 
 const Templates = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Semua");
-  const [sortBy, setSortBy] = useState("popular");
+  const [sortBy, setSortBy] = useState("newest");
 
   // Filter templates
   const filteredTemplates = templates.filter((template) => {
@@ -207,7 +46,7 @@ const Templates = () => {
       case "likes":
         return b.likes - a.likes;
       case "newest":
-        return b.id - a.id;
+        return a.id - b.id; // ascending order (1, 2, 3, 4...)
       default:
         return 0;
     }
@@ -319,7 +158,7 @@ const Templates = () => {
                 key={template.id}
                 className="group overflow-hidden hover:shadow-gold transition-all duration-300 border-secondary/10 bg-white/90 backdrop-blur-sm flex flex-col h-full"
               >
-                <CardHeader className="p-0 relative overflow-hidden">
+                <CardHeader className="p-0 space-y-0 relative overflow-hidden">
                   {template.featured && (
                     <Badge className="absolute top-2 md:top-3 right-2 md:right-3 z-10 bg-gradient-to-r from-secondary to-orange-400 text-white border-none text-xs">
                       <Sparkles className="w-3 h-3 mr-1" />
