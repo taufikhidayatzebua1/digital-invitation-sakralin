@@ -1,5 +1,5 @@
 import { Users, Heart, Award } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 const stats = [
   {
@@ -22,10 +22,12 @@ const stats = [
   }
 ];
 
-const Counter = ({ target, suffix = "" }: { target: number; suffix?: string }) => {
+const Counter = ({ target, suffix = "", shouldStart }: { target: number; suffix?: string; shouldStart: boolean }) => {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
+    if (!shouldStart) return;
+
     const duration = 2000; // 2 seconds
     const steps = 60;
     const increment = target / steps;
@@ -42,7 +44,7 @@ const Counter = ({ target, suffix = "" }: { target: number; suffix?: string }) =
     }, duration / steps);
 
     return () => clearInterval(timer);
-  }, [target]);
+  }, [target, shouldStart]);
 
   return (
     <span>
@@ -53,8 +55,37 @@ const Counter = ({ target, suffix = "" }: { target: number; suffix?: string }) =
 };
 
 const Stats = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const currentSection = sectionRef.current;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !isVisible) {
+            setIsVisible(true);
+          }
+        });
+      },
+      {
+        threshold: 0.3, // Trigger when 30% of the section is visible
+      }
+    );
+
+    if (currentSection) {
+      observer.observe(currentSection);
+    }
+
+    return () => {
+      if (currentSection) {
+        observer.unobserve(currentSection);
+      }
+    };
+  }, [isVisible]);
+
   return (
-    <section className="py-12 sm:py-16 md:py-20 bg-gradient-primary relative overflow-hidden">
+    <section ref={sectionRef} className="py-12 sm:py-16 md:py-20 bg-gradient-primary relative overflow-hidden">
       {/* Decorative Elements */}
       <div className="absolute top-0 left-0 w-64 h-64 sm:w-96 sm:h-96 bg-secondary/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
       <div className="absolute bottom-0 right-0 w-64 h-64 sm:w-96 sm:h-96 bg-secondary/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
@@ -80,7 +111,7 @@ const Stats = () => {
                 <stat.icon className="w-5 h-5 sm:w-7 sm:h-7 md:w-8 md:h-8 text-white" />
               </div>
               <div className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-1 sm:mb-2 font-playfair whitespace-nowrap">
-                <Counter target={stat.value} suffix={stat.suffix} />
+                <Counter target={stat.value} suffix={stat.suffix} shouldStart={isVisible} />
               </div>
               <div className="text-[9px] sm:text-sm md:text-base text-muted-foreground font-medium leading-tight px-1">
                 {stat.label}
