@@ -13,7 +13,7 @@ const plans = [
     name: "Starter",
     price: "35.000",
     icon: Zap,
-    description: "Sempurna untuk acara intimate",
+    description: "Untuk acara intimate",
     features: [
       "5 Template Premium",
       "Hingga 100 Tamu",
@@ -29,9 +29,9 @@ const plans = [
     name: "Premium",
     price: "50.000",
     icon: Crown,
-    description: "Pilihan terbaik untuk pernikahan Anda",
+    description: "Pilihan terpopuler",
     features: [
-      "Akses Semua Template",
+      "Semua Template",
       "Hingga 300 Tamu",
       "RSVP & Hadiah Digital",
       "Tanpa Watermark",
@@ -48,13 +48,13 @@ const plans = [
     name: "Platinum",
     price: "75.000",
     icon: Sparkles,
-    description: "Solusi lengkap untuk momen sempurna",
+    description: "Solusi lengkap & eksklusif",
     features: [
       "Semua Fitur Premium",
       "Tamu Unlimited",
-      "Custom Design Eksklusif",
-      "Priority Support 24/7",
-      "Live Streaming Integration",
+      "Custom Design",
+      "Support 24/7",
+      "Live Streaming",
       "WhatsApp Blast",
       "Konsultasi Personal",
       "Free Revisi 3x",
@@ -67,7 +67,7 @@ const plans = [
 
 const Pricing = () => {
   return (
-    <section className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 bg-gradient-primary relative overflow-hidden">
+    <section id="pricing" className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 bg-gradient-primary relative overflow-hidden">
       {/* Decorative Elements */}
       <div className="absolute top-0 right-0 w-64 h-64 sm:w-96 sm:h-96 bg-secondary/10 rounded-full blur-3xl" />
       <div className="absolute bottom-0 left-0 w-64 h-64 sm:w-96 sm:h-96 bg-primary/5 rounded-full blur-3xl" />
@@ -75,10 +75,10 @@ const Pricing = () => {
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="text-center mb-10 sm:mb-16 animate-fade-up">
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-primary mb-3 sm:mb-4 px-4">
-            Pilih Paket <span className="text-gradient-rose">Sempurna</span>
+            Paket <span className="text-gradient-rose">Harga</span>
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto px-4">
-            Harga transparan dengan fitur yang sesuai kebutuhan Anda
+            Pilih paket yang sesuai dengan kebutuhan Anda
           </p>
         </div>
 

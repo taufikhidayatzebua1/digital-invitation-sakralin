@@ -67,13 +67,10 @@ const Navbar = () => {
 
   const navItems = [
     { label: "Beranda", id: "hero", action: "scroll" },
-    { label: "Template", id: "template", action: "navigate" },
+    { label: "Template", id: "template-gallery", action: "scroll" },
     { label: "Fitur", id: "features", action: "scroll" },
-    { label: "Cara Kerja", id: "how-it-works", action: "scroll" },
-    { label: "Portfolio", id: "portfolio", action: "scroll" },
     { label: "Testimoni", id: "testimonials", action: "scroll" },
     { label: "Harga", id: "pricing", action: "scroll" },
-    { label: "FAQ", id: "faq", action: "scroll" },
   ];
 
   const handleContactClick = () => {

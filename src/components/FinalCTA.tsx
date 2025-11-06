@@ -14,13 +14,13 @@ const FinalCTA = () => {
       <div className="max-w-4xl mx-auto text-center relative z-10">
         <div className="animate-fade-up">
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-playfair font-bold mb-4 sm:mb-6 px-4 leading-tight">
-            Siap Membuat Momen
+            Siap Membuat
             <br />
-            <span className="text-gradient-gold">Tak Terlupakan?</span>
+            <span className="text-gradient-gold">Undangan Impian?</span>
           </h2>
           
           <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-background/80 mb-8 sm:mb-12 max-w-2xl mx-auto px-4">
-            Bergabunglah dengan ribuan pasangan yang telah mempercayai Sakralin untuk momen spesial mereka
+            Bergabunglah dengan ribuan pasangan yang telah mempercayai Sakralin
           </p>
           
           <Button 
@@ -28,12 +28,12 @@ const FinalCTA = () => {
             size="lg" 
             className="text-base sm:text-lg px-8 sm:px-12 py-6 sm:py-7 shadow-2xl hover:shadow-secondary/50 w-full sm:w-auto"
           >
-            Coba Sakralin Sekarang
+            Mulai Sekarang
             <ArrowRight className="ml-2 w-5 h-5" />
           </Button>
 
           <p className="text-background/60 mt-4 sm:mt-6 text-xs sm:text-sm px-4">
-            Tidak perlu kartu kredit • Setup dalam 5 menit
+            Gratis setup • Siap dalam 5 menit
           </p>
         </div>
       </div>

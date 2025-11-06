@@ -3,45 +3,45 @@ import { Sparkles, Edit3, Gift, Smartphone, Clock, Shield } from "lucide-react";
 const features = [
   {
     icon: Sparkles,
-    title: "Desain Visual Menawan",
-    description: "Tampilan sinematik yang menciptakan pengalaman visual memukau dan tak terlupakan",
+    title: "Desain Premium",
+    description: "Tampilan visual yang memukau dan tak terlupakan dengan animasi sinematik",
     color: "from-pink-500 to-rose-500"
   },
   {
     icon: Edit3,
-    title: "Editor yang Mudah Digunakan",
-    description: "Kustomisasi undangan Anda dengan mudah tanpa perlu keahlian desain profesional",
+    title: "Mudah Dikustomisasi",
+    description: "Edit undangan dengan mudah tanpa perlu keahlian desain",
     color: "from-purple-500 to-indigo-500"
   },
   {
     icon: Gift,
-    title: "Manajemen RSVP & Hadiah Digital",
-    description: "Kelola daftar tamu dan terima ucapan serta hadiah digital dengan sistem terintegrasi",
+    title: "RSVP & Hadiah Digital",
+    description: "Kelola tamu dan terima hadiah digital dengan sistem terintegrasi",
     color: "from-amber-500 to-orange-500"
   },
   {
     icon: Smartphone,
-    title: "Responsive & Mobile Friendly",
-    description: "Tampil sempurna di semua perangkat, dari smartphone hingga desktop",
+    title: "Mobile Responsive",
+    description: "Tampil sempurna di semua perangkat dari smartphone hingga desktop",
     color: "from-emerald-500 to-teal-500"
   },
   {
     icon: Clock,
-    title: "Proses Cepat & Instan",
-    description: "Undangan Anda siap dalam hitungan menit, langsung bisa dibagikan",
+    title: "Proses Cepat",
+    description: "Undangan siap dalam hitungan menit dan langsung bisa dibagikan",
     color: "from-blue-500 to-cyan-500"
   },
   {
     icon: Shield,
     title: "Aman & Terpercaya",
-    description: "Data Anda dijamin aman dengan sistem keamanan berlapis",
+    description: "Data dijamin aman dengan sistem keamanan berlapis",
     color: "from-violet-500 to-purple-500"
   }
 ];
 
 const Features = () => {
   return (
-    <section className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 bg-white relative overflow-hidden">
+    <section id="features" className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 bg-white relative overflow-hidden">
       {/* Decorative Background */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-secondary via-transparent to-primary" />
@@ -50,10 +50,10 @@ const Features = () => {
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="text-center mb-10 sm:mb-16 animate-fade-up">
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-primary mb-3 sm:mb-4 px-4">
-            Semua yang Anda <span className="text-gradient-rose">Butuhkan</span>
+            Fitur <span className="text-gradient-rose">Lengkap</span>
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto px-4">
-            Fitur lengkap untuk membuat undangan pernikahan digital yang sempurna
+            Semua yang Anda butuhkan untuk undangan digital sempurna
           </p>
         </div>
 

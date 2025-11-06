@@ -1,6 +1,41 @@
 import { Heart, Instagram, Facebook, Twitter, Mail, Phone, MapPin } from "lucide-react";
+import { useNavigate, useLocation } from "react-router-dom";
 
 const Footer = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const isHomePage = location.pathname === "/";
+
+  const scrollToSection = (id: string) => {
+    // If not on home page, navigate to home first
+    if (!isHomePage) {
+      navigate("/");
+      setTimeout(() => {
+        const element = document.getElementById(id);
+        if (element) {
+          const offset = 80;
+          const elementPosition = element.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - offset;
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: "smooth",
+          });
+        }
+      }, 100);
+    } else {
+      const element = document.getElementById(id);
+      if (element) {
+        const offset = 80;
+        const elementPosition = element.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - offset;
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: "smooth",
+        });
+      }
+    }
+  };
+
   return (
     <footer className="bg-primary text-white py-12 sm:py-16 px-4 sm:px-6 relative overflow-hidden">
       {/* Decorative Background */}
@@ -17,7 +52,7 @@ const Footer = () => {
               Sakralin
             </h3>
             <p className="text-white/70 max-w-md mb-4 sm:mb-6 leading-relaxed text-sm sm:text-base">
-              Platform undangan pernikahan digital premium untuk momen sakral Anda. Ciptakan undangan yang berkesan dengan desain elegan dan fitur lengkap.
+              Platform undangan digital premium untuk pernikahan Anda. Ciptakan undangan berkesan dengan desain elegan.
             </p>
             <div className="flex gap-3 sm:gap-4">
               <a href="#" className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/10 hover:bg-secondary flex items-center justify-center transition-all duration-300 hover:scale-110">
@@ -36,12 +71,46 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold mb-4 sm:mb-6 text-base sm:text-lg">Menu Cepat</h4>
             <ul className="space-y-2 sm:space-y-3 text-white/70 text-sm sm:text-base">
-              <li><a href="#" className="hover:text-secondary transition-colors hover:translate-x-1 inline-block">Template</a></li>
-              <li><a href="#" className="hover:text-secondary transition-colors hover:translate-x-1 inline-block">Fitur</a></li>
-              <li><a href="#" className="hover:text-secondary transition-colors hover:translate-x-1 inline-block">Harga</a></li>
-              <li><a href="#" className="hover:text-secondary transition-colors hover:translate-x-1 inline-block">Portfolio</a></li>
-              <li><a href="#" className="hover:text-secondary transition-colors hover:translate-x-1 inline-block">Testimonial</a></li>
-              <li><a href="#" className="hover:text-secondary transition-colors hover:translate-x-1 inline-block">FAQ</a></li>
+              <li>
+                <button 
+                  onClick={() => scrollToSection("template-gallery")} 
+                  className="hover:text-secondary transition-colors hover:translate-x-1 inline-block"
+                >
+                  Template
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => scrollToSection("features")} 
+                  className="hover:text-secondary transition-colors hover:translate-x-1 inline-block"
+                >
+                  Fitur
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => scrollToSection("testimonials")} 
+                  className="hover:text-secondary transition-colors hover:translate-x-1 inline-block"
+                >
+                  Testimoni
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => scrollToSection("pricing")} 
+                  className="hover:text-secondary transition-colors hover:translate-x-1 inline-block"
+                >
+                  Harga
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => scrollToSection("faq")} 
+                  className="hover:text-secondary transition-colors hover:translate-x-1 inline-block"
+                >
+                  FAQ
+                </button>
+              </li>
             </ul>
           </div>
           

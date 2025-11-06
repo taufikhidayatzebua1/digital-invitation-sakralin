@@ -10,30 +10,27 @@ import {
 const testimonials = [
   {
     name: "Rina & Dimas",
-    role: "Pasangan Pengantin",
     location: "Jakarta",
     image: "https://images.unsplash.com/photo-1606800052052-a08af7148866?w=400&q=80",
-    content: "Undangan dari Sakralin benar-benar memukau! Tamu-tamu kami sangat terkesan dengan desain yang elegan dan interaktif. Prosesnya juga sangat mudah dan cepat."
+    content: "Undangan dari Sakralin sangat memukau! Tamu kami terkesan dengan desain yang elegan dan interaktif. Prosesnya mudah dan cepat."
   },
   {
     name: "Sarah & Ahmad",
-    role: "Pasangan Pengantin",
     location: "Bandung",
     image: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=400&q=80",
-    content: "Platform terbaik untuk undangan digital! Customer service sangat responsif dan membantu. Hasil akhirnya melebihi ekspektasi kami."
+    content: "Platform terbaik untuk undangan digital! Customer service responsif dan membantu. Hasilnya melebihi ekspektasi."
   },
   {
     name: "Maya & Rizki",
-    role: "Pasangan Pengantin",
     location: "Surabaya",
     image: "https://images.unsplash.com/photo-1519741497674-611481863552?w=400&q=80",
-    content: "Fitur RSVP dan manajemen tamu sangat memudahkan kami. Desainnya premium dan modern, persis seperti yang kami inginkan untuk momen spesial kami."
+    content: "Fitur RSVP sangat memudahkan kami. Desainnya premium dan modern, sempurna untuk momen spesial kami."
   }
 ];
 
 const Testimonials = () => {
   return (
-    <section className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 bg-white relative overflow-hidden">
+    <section id="testimonials" className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 bg-white relative overflow-hidden">
       {/* Decorative Background */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-20 right-20 w-48 sm:w-64 h-48 sm:h-64 bg-secondary rounded-full blur-3xl" />
@@ -43,10 +40,10 @@ const Testimonials = () => {
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="text-center mb-10 sm:mb-16 animate-fade-up">
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-playfair font-bold text-primary mb-3 sm:mb-4 px-4">
-            Dipercaya Ribuan <span className="text-gradient-rose">Pasangan</span>
+            Kata <span className="text-gradient-rose">Mereka</span>
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto px-4">
-            Cerita mereka yang telah mempercayai Sakralin untuk momen spesial
+            Testimoni pasangan yang telah menggunakan Sakralin
           </p>
         </div>
 
